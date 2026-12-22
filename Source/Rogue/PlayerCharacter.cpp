@@ -4,8 +4,12 @@
 #include "PlayerCharacter.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "PlayerCharacterMovementComponent.h"
 // Sets default values
-APlayerCharacter::APlayerCharacter()
+APlayerCharacter::APlayerCharacter(const FObjectInitializer& ObjectInitializer)
+		: Super(ObjectInitializer.SetDefaultSubobjectClass(ACharacter::CharacterMovementComponentName,UPlayerCharacterMovementComponent::StaticClass()))
+
+
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = false;
@@ -16,13 +20,21 @@ APlayerCharacter::APlayerCharacter()
 	CameraComponent->SetupAttachment(SpringArmComponent, NAME_None);
 
 	SpringArmComponent->SetupAttachment(GetMesh(), NAME_None);
+		PlayerCharacterMovementComponent = Cast <UPlayerCharacterMovementComponent>(GetCharacterMovement());
+
+		bUseControllerRotationPitch = false;
+		bUseControllerRotationYaw = false;
+		bUseControllerRotationRoll = false;
 }
 
 // Called when the game starts or when spawned
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	if (PlayerCharacterMovementComponent)
+	{
+
+	}
 }
 
 // Called every frame

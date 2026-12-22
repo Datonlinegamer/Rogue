@@ -5,21 +5,28 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
-
+class UPlayerCharacterMovementComponent;
 class UCameraComponent;
 class USpringArmComponent;
+class PlayerCharacterMovementComponent;
 UCLASS()
 class ROGUE_API APlayerCharacter : public ACharacter
 {
-	GENERATED_BODY()
 
+	GENERATED_BODY()
 public:
 	// Sets default values for this character's properties
-	APlayerCharacter();
+	
+	APlayerCharacter(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
+
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
+
+	UPROPERTY(EditDefaultsOnly, Category = "PlayerProperties")
+	TObjectPtr< UPlayerCharacterMovementComponent> PlayerCharacterMovementComponent;
 
 	UPROPERTY(EditDefaultsOnly, Category = "CameraProperties")
 	TObjectPtr<UCameraComponent>CameraComponent;
