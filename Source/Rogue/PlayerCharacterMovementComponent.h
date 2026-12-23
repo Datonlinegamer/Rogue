@@ -29,7 +29,7 @@ public:
 	float NeutralBuoyancyAccel = 0.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movment")
-	float MovementSpeed = 50.0f;
+	float MovementSpeed = 10.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Thrusters")
 	float VerticalSwimScale = 0.85f;

@@ -16,7 +16,7 @@ UPlayerCharacterMovementComponent::UPlayerCharacterMovementComponent()
 {
 	GravityScale = 0.0f;
 	Buoyancy = 1.0f;
-	MaxSwimSpeed = 350.0f;
+	MaxSwimSpeed = 1.0f;
 	BrakingDecelerationSwimming = 150.0f;
 	bOrientRotationToMovement = false;
 	bUseControllerDesiredRotation = false;
@@ -107,13 +107,9 @@ void UPlayerCharacterMovementComponent::UpdateMovmentInputState()
 }
 bool UPlayerCharacterMovementComponent::IsInAir() const
 {
-	const UCharacterMovementComponent* MoveComp = this;
-	if (!MoveComp)
-	{
-		return false;
-	}
-
-	if (bVerticalInputActive || MoveComp->IsFalling())
+	
+	
+	if (bVerticalInputActive ||IsFalling())
 	{
 		return true;
 	}
