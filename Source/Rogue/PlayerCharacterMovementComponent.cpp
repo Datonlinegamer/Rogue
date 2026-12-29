@@ -107,23 +107,15 @@ void UPlayerCharacterMovementComponent::UpdateMovmentInputState()
 }
 bool UPlayerCharacterMovementComponent::IsInAir() const
 {
-	
-	
-	if (bVerticalInputActive ||IsFalling())
+	if (bVerticalInputActive || IsFalling())
 	{
 		return true;
 	}
 
+	const ACharacter* Character = GetCharacterOwner();
 	const UWorld* World = GetWorld();
-	ACharacter* Character = UGameplayStatics::GetPlayerCharacter(GetWorld(), 0);
-	
-	if (!Character)
-	
-		return false;
-
-	
-	const UCapsuleComponent* Capsule = Character->GetCapsuleComponent();
-	if (!World || !Capsule)
+	const UCapsuleComponent* Capsule = Character ? Character->GetCapsuleComponent() : nullptr;
+	if (!World || !Character || !Capsule)
 	{
 		return false;
 	}
@@ -132,11 +124,11 @@ bool UPlayerCharacterMovementComponent::IsInAir() const
 	const FVector End = Start - FVector(0.0f, 0.0f, Capsule->GetScaledCapsuleHalfHeight() + 8.0f);
 
 	FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(SwimFloorTrace), false);
-	QueryParams.AddIgnoredActor(Player);
+	QueryParams.AddIgnoredActor(Character);
 	FHitResult Hit;
 	const bool bHitFloor = World->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, QueryParams);
 
-	const float MinFloorNormalZ = FMath::Cos(FMath::DegreesToRadians(MoveComp->GetWalkableFloorAngle()));
+	const float MinFloorNormalZ = GetWalkableFloorZ(); 
 	return !bHitFloor || Hit.ImpactNormal.Z < MinFloorNormalZ;
 }
 void UPlayerCharacterMovementComponent::UpdateCameraRecenterOnTurn(const FVector& MoveDir)
@@ -293,6 +285,20 @@ void UPlayerCharacterMovementComponent::TickComponent(float DeltaTime, ELevelTic
 			}
 		}
 	}
+}
+
+void UPlayerCharacterMovementComponent::HandleBoost(const FVector& Direction)
+{
+}
+
+bool UPlayerCharacterMovementComponent::CanBoost() const
+{
+	return false;
+}
+
+float UPlayerCharacterMovementComponent::GetRemainingBoostCooldown() const
+{
+	return 0.0f;
 }
 
 void UPlayerCharacterMovementComponent::HandleVertical(const FInputActionValue& Value)
