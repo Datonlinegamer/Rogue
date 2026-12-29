@@ -107,18 +107,44 @@ public:
 #pragma endregion 
 
 	
+#pragma region Boost
+
+	float BoostCooldown = 2.0f;
+
+	UFUNCTION(BlueprintCallable, Category = "SwimSuit|Thrusters")
+	void HandleBoost(const FVector& Direction);
+
+	UFUNCTION(BlueprintPure, Category = "SwimSuit|Thrusters")
+	bool CanBoost() const;
+
+	UFUNCTION(BlueprintPure, Category = "SwimSuit|Thrusters")
+	float GetRemainingBoostCooldown() const;
+
+
 
 	void HandleVertical(const FInputActionValue& Value);
 
 	void HandleVerticalStopped(const FInputActionValue& Value);
 
-void HandleCharacterMovement(const FInputActionValue& Value);
+	void HandleCharacterMovement(const FInputActionValue& Value);
 
-void HandleLook(const FInputActionValue& Value);
+	void HandleLook(const FInputActionValue& Value);
 
-void UpdateMovmentInputState();
+	
+#pragma endregion
 
-bool IsInAir() const;
+private:
+	float LastBoostTime = -BIG_NUMBER;
+#pragma endregion
+
+
+
+
+
+
+	void UpdateMovmentInputState();
+
+	bool IsInAir() const;
 
 protected:
 	virtual void InitializeComponent() override;
@@ -127,7 +153,4 @@ protected:
 
 	virtual void TickComponent(float DeltaTime,ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction) override;
 
-	//UFUNCTION(BlueprintCallable, Category = "Thrusters")
-	//void TriggerSwimDash(const FVector& Direction);
-	
 };
