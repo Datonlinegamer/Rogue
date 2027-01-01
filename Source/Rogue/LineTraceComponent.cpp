@@ -67,20 +67,18 @@ TObjectPtr<UPrimitiveComponent> ULineTraceComponent::TraceItem(APlayerController
     if (bHit)
     {
         FVector NudgedImpactPoint = Hit.ImpactPoint + (Hit.ImpactNormal * 2.0f);
-        DrawDebugSphere(GetWorld(), NudgedImpactPoint, 10.0f, 12, FColor::Yellow, false, 0.0f);
+        DrawDebugSphere(GetWorld(), NudgedImpactPoint, 10.0f,12, FColor::Yellow, false, 0.0f);
 
         AActor* HitActor = Hit.GetActor();
         if (HitActor && HitActor->Implements<UInteractableInterface>())
         {
             FVector TextLocation = Hit.ImpactPoint;
-
             if (UPrimitiveComponent* HitMesh = Hit.GetComponent())
             {
-                TextLocation = HitMesh->Bounds.Origin + FVector(0.0f, 0.0f, HitMesh->Bounds.BoxExtent.Z + 15.0f);
+                TextLocation = HitMesh->Bounds.Origin + FVector(0.0f, 0.0f, HitMesh->Bounds.BoxExtent.Z +40.0f);
             }
 
-           
-            IInteractableInterface::Execute_Consumable(HitActor);
+            DrawDebugString(GetWorld(), TextLocation, TEXT("Press E to interact"), nullptr, FColor::Blue, 0.0f, true,3.0f);
         }
     }
 

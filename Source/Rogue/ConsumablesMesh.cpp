@@ -28,6 +28,6 @@ void AConsumablesMesh::OnOverlapBegin(UPrimitiveComponent* OverlappedComp,AActor
    
     if (OtherActor && OtherActor != this && OtherActor->IsA(APawn::StaticClass()))
     {
-        //DisplayMessagePromptOnScreen();
+        DisplayMessagePromptOnScreen();
     }
 }
