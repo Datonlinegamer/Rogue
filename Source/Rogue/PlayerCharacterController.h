@@ -39,6 +39,8 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category = "MovementProperies")
 	TObjectPtr<UInputAction> VerticalAction; 
+	UPROPERTY(EditDefaultsOnly, Category = "MovementProperies")
+	TObjectPtr<UInputAction> PickUpAction; 
 
 	UPROPERTY(EditDefaultsOnly, Category = "MovementProperies")
 	TObjectPtr<UInputMappingContext> IMC;
@@ -66,4 +68,10 @@ private:
 
 	UFUNCTION(BlueprintCallable, Category = "Input", meta = (DisplayName = "Attempt Movement 2D"))
 	void AttemptMovment2D(const FVector2D& Value);
+
+	UFUNCTION(BlueprintCallable, Category = "Input", meta = (DisplayName = "Pickup"))
+	void AttemptPickUp(bool bValue);
+	
+	
+
 };

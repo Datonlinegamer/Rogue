@@ -8,7 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "PlayerCharacterMovementComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-
+#include "LineTraceComponent.h"
 
 APlayerCharacterController::APlayerCharacterController()
 {}
@@ -51,6 +51,27 @@ void APlayerCharacterController::AttemptMovment2D(const FVector2D& Value)
 	}
 
 	MoveComponent->HandleCharacterMovement(FInputActionValue(Value));
+}
+void APlayerCharacterController::AttemptPickUp(bool bValue)
+{
+	if (!bValue)
+	{
+		return;
+	}
+
+ 
+	if (!Character)
+	{
+		return;
+	}
+
+	ULineTraceComponent* Line = Character->FindComponentByClass<ULineTraceComponent>();
+	if (!Line)
+	{
+		return;
+	}
+
+	Line->Interact();
 }
 void APlayerCharacterController::AttemptLook2D(const FVector2D& Value)
 {

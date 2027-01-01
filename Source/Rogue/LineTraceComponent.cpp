@@ -91,8 +91,8 @@ bool ULineTraceComponent::Interact()
         AActor* HitActor = Hit.GetActor();
         if (HitActor && HitActor->Implements<UInteractableInterface>())
         {
-
-            LastiActor->Destroy();
+            HitActor->Destroy();
+          
             return true;
         }
     }
